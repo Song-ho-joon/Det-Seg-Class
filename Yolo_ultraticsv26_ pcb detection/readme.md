@@ -33,13 +33,6 @@ python -c "import torch; print(torch.__version__); print(torch.cuda.is_available
 python -m pip install ultralytics
 ```
 
-### 4. PCB Dataset 다운로드
-- 출처: [https://github.com/tangsanli5201/DeepPCB](https://github.com/tangsanli5201/DeepPCB)
-
-```bash
-git clone [https://github.com/tangsanli5201/DeepPCB.git](https://github.com/tangsanli5201/DeepPCB.git)
-```
-
 ---
 
 ## 프로젝트 폴더 구조
@@ -50,6 +43,7 @@ git clone [https://github.com/tangsanli5201/DeepPCB.git](https://github.com/tang
 pcb_project/
 ├── data/
 │   ├── raw/
+│   │   └── DeepPCB/
 │   └── processed/
 ├── configs/
 ├── scripts/
@@ -84,4 +78,46 @@ touch README.md .gitignore
 ### 생성 결과 확인
 ```bash
 ls -la
+```
+
+---
+
+## 데이터셋 준비
+
+- **출처:** [https://github.com/tangsanli5201/DeepPCB](https://github.com/tangsanli5201/DeepPCB)
+
+### 1. DeepPCB 원본 다운로드
+용량과 시간을 줄이기 위해 `--depth 1` 옵션으로 `data/raw/DeepPCB` 경로에 클론합니다.
+
+```bash
+git clone --depth 1 [https://github.com/tangsanli5201/DeepPCB.git](https://github.com/tangsanli5201/DeepPCB.git) data/raw/DeepPCB
+```
+
+### 2. 다운로드 및 내부 구조 확인
+```bash
+ls data/raw/DeepPCB
+ls data/raw/DeepPCB/PCBData
+```
+
+```text
+data/raw/DeepPCB/
+├── LICENSE
+├── PCBData/
+│   ├── group00041/
+│   ├── group12000/
+│   ├── group12100/
+│   ├── group12300/
+│   ├── group13000/
+│   ├── group20085/
+│   ├── group44000/
+│   ├── group50600/
+│   ├── group77000/
+│   ├── group90100/
+│   ├── group92000/
+│   ├── trainval.txt
+│   └── test.txt
+├── README.md
+├── evaluation/
+├── fig/
+└── tools/
 ```
